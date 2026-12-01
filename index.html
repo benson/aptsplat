@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>apartment — benson perry</title>
+  <meta name="description" content="interactive 3d gaussian splat walkthrough of my apartment." />
+  <link rel="stylesheet" href="./style.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme') || localStorage.getItem('benson-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div id="viewport-wrap">
+    <canvas id="splat-canvas" tabindex="0"></canvas>
+
+    <!-- Loading overlay -->
+    <div id="loading-overlay" class="overlay">
+      <div class="loading-card">
+        <div class="loading-title">loading apartment…</div>
+        <div class="loading-bar-track">
+          <div id="loading-bar" class="loading-bar-fill"></div>
+        </div>
+        <div id="loading-status" class="loading-status">initializing renderer</div>
+      </div>
+    </div>
+
+    <!-- Top-left header + controls inside a clean squircle card -->
+    <header class="hud-card">
+      <div class="brand-row">
+        <a class="back-link" href="/" title="back to bensonperry.com">← benson perry</a>
+        <span class="sep">/</span>
+        <h1 class="page-title">apartment</h1>
+      </div>
+      <p class="hint-line" id="hint-line">
+        click to fly · wasd move · space/q up &amp; down · shift boost · esc cursor
+      </p>
+    </header>
+
+    <!-- Bottom-left room bookmarks (squircle buttons) -->
+    <nav id="bookmarks-bar" class="bookmarks-bar" aria-label="room viewpoints"></nav>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="./viewer.js"></script>
+</body>
+</html>

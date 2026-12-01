@@ -1,0 +1,238 @@
+:root,
+[data-theme="light"] {
+  --paper: #fafafa;
+  --ink: #000000;
+  --ink-soft: #5f5f64;
+  --nav-link: #555555;
+  --nav-border: #cccccc;
+  --panel-bg: rgba(250, 250, 250, 0.90);
+  --panel-border: rgba(0, 0, 0, 0.16);
+  --btn-bg: rgba(250, 250, 250, 0.90);
+  --seg-active-bg: #111112;
+  --seg-active-ink: #fafafa;
+  --track-bg: rgba(0, 0, 0, 0.14);
+  --canvas-bg: #ecebe8;
+}
+
+[data-theme="dark"] {
+  --paper: #111112;
+  --ink: #ececec;
+  --ink-soft: #a4a4aa;
+  --nav-link: #b4b4ba;
+  --nav-border: #3e3e44;
+  --panel-bg: rgba(17, 17, 18, 0.86);
+  --panel-border: rgba(255, 255, 255, 0.15);
+  --btn-bg: rgba(17, 17, 18, 0.86);
+  --seg-active-bg: #ececec;
+  --seg-active-ink: #111112;
+  --track-bg: rgba(255, 255, 255, 0.18);
+  --canvas-bg: #0c0c0e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--canvas-bg);
+  color: var(--ink);
+  font-family: "Times New Roman", Times, Georgia, serif;
+  text-transform: lowercase;
+  -webkit-font-smoothing: antialiased;
+}
+
+#viewport-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+#splat-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* Top-left unified squircle card for brand + controls */
+.hud-card {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  z-index: 20;
+  max-width: min(470px, calc(100vw - 36px));
+  padding: 10px 14px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.brand-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.back-link {
+  color: var(--nav-link);
+  text-decoration: none;
+  font-size: 0.94rem;
+  border-bottom: 1px solid var(--nav-border);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.back-link:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.sep {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.hint-line {
+  margin: 5px 0 0 0;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+/* Bottom-left room bookmarks (squircle buttons) */
+.bookmarks-bar {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: calc(100vw - 36px);
+}
+
+.bookmark-btn {
+  appearance: none;
+  font-family: inherit;
+  font-size: 0.85rem;
+  text-transform: lowercase;
+  color: var(--ink);
+  background: var(--btn-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.14s ease;
+}
+
+.bookmark-btn:hover,
+.bookmark-btn.active {
+  background: var(--seg-active-bg);
+  color: var(--seg-active-ink);
+  border-color: var(--seg-active-bg);
+}
+
+/* Loading overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 12, 0.52);
+  backdrop-filter: blur(6px);
+  transition: opacity 0.25s ease;
+}
+
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-card {
+  width: min(310px, calc(100vw - 40px));
+  padding: 18px 20px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  text-align: center;
+}
+
+.loading-title {
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.loading-bar-track {
+  width: 100%;
+  height: 3px;
+  background: var(--track-bg);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.loading-bar-fill {
+  width: 12%;
+  height: 100%;
+  background: var(--ink);
+  transition: width 0.2s ease;
+}
+
+.loading-status {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 68px;
+  transform: translateX(-50%);
+  z-index: 50;
+  background: var(--seg-active-bg);
+  color: var(--seg-active-ink);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  transition: opacity 0.2s ease;
+}
+
+.toast.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .hud-card {
+    top: 12px;
+    left: 12px;
+    max-width: calc(100vw - 24px);
+    padding: 8px 12px;
+  }
+  .bookmarks-bar {
+    left: 12px;
+    bottom: 12px;
+    max-width: calc(100vw - 24px);
+  }
+}
